@@ -18,7 +18,15 @@ Projeto pessoal, sem vínculo com a plataforma onde roda.
 
 Deixe a aba em primeiro plano enquanto roda. O Chrome estrangula timers de aba em segundo plano para uma execução por minuto depois de alguns minutos escondida, o que não quebra a fila mas a deixa lentíssima.
 
-O painel é arrastável pelo cabeçalho, redimensionável pelas bordas e tem tema claro e escuro. Posição, tamanho e tema ficam salvos.
+### Controles
+
+O painel é arrastável pelo cabeçalho e redimensionável pelas bordas. Posição, tamanho, tema e estado ficam salvos no navegador.
+
+| Onde | O quê |
+| --- | --- |
+| Ícone na barra do Chrome | chave mestra: ligada mostra o painel, desligada some com tudo e interrompe a fila em andamento |
+| `×` no cabeçalho do painel | minimiza para uma bolinha no canto, que fica verde enquanto a fila roda |
+| Sol e lua no cabeçalho | alterna tema claro e escuro |
 
 ## O fluxo automatizado
 
@@ -53,6 +61,8 @@ Além disso, pausa com variação aleatória entre cliques e pausa longa a cada 
 | `manifest.json` | MV3, permissão `storage` e os dois domínios do fluxo |
 | `content.js` | máquina de estados, seleção da opção gratuita e painel |
 | `panel.css` | estilo do painel, com temas claro e escuro por variáveis CSS |
+| `popup.html` e `popup.js` | popup do ícone na barra, com a chave mestra e o estado da fila |
+| `icons/` | losango roxo nos quatro tamanhos que o Chrome pede |
 
 O estado fica em `chrome.storage.local` porque o fluxo atravessa dois domínios, e `sessionStorage` é isolado por origem: a fila perderia a memória no meio de cada anúncio.
 

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #14181f;
+    --fg: #e7ecf3;
+    --muted: #9aa7b6;
+    --faint: #6b7784;
+    --surface: #1b212b;
+    --line: #2a3340;
+    --off: #3a4552;
+    --on: #22c55e;
+  }
+
+  body.light {
+    --bg: #ffffff;
+    --fg: #1b2027;
+    --muted: #5b6672;
+    --faint: #8a949f;
+    --surface: #f5f7fa;
+    --line: #e4e8ee;
+    --off: #c6cdd6;
+  }
+
+  body {
+    width: 236px;
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--faint);
+  }
+
+  .dot.on {
+    background: var(--on);
+    box-shadow: 0 0 7px var(--on);
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .status {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .card-label {
+    font-size: 12px;
+  }
+
+  .card-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--faint);
+    font-size: 10.5px;
+  }
+
+  .switch {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 21px;
+  }
+
+  .switch input {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--off);
+    transition: background 0.18s ease;
+  }
+
+  .track::after {
+    content: "";
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease;
+  }
+
+  .switch input:checked + .track {
+    background: var(--on);
+  }
+
+  .switch input:checked + .track::after {
+    transform: translateX(15px);
+  }
+
+  .hint {
+    margin: 11px 0 0;
+    color: var(--faint);
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <span class="dot" id="dot"></span>
+    <div>
+      <div class="name">Renovador Roxo</div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Ativado
+      <span class="card-sub">mostra o painel na página</span>
+    </span>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="track"></span>
+    </label>
+  </div>
+
+  <p class="hint">O painel aparece nas páginas da sua conta e do fluxo de renovação. Desligar interrompe a fila em andamento.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

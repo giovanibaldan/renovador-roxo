@@ -15,7 +15,7 @@
   const PAUSE_EVERY = 10;
   const LONG_PAUSE = 15000;
 
-  const defaults = { running: false, done: 0, limit: 62, delay: 2000, dryRun: true, log: [], pos: null, size: null, theme: 'dark' };
+  const defaults = { running: false, done: 0, limit: 62, delay: 2000, dryRun: true, log: [], pos: null, size: null, theme: 'dark', collapsed: false, enabled: true };
   let state = Object.assign({}, defaults, (await chrome.storage.local.get(KEY))[KEY]);
   state.log = state.log.filter((entry) => entry && typeof entry === 'object');
 
@@ -261,7 +261,19 @@
   const MARKS = { info: '\u00B7', ok: '\u2713', warn: '!', stop: '\u25A0' };
 
   let panel;
+  let pill;
   let refs = {};
+
+  function buildPill() {
+    pill = document.createElement('button');
+    pill.id = 'olx-renovador-pill';
+    pill.type = 'button';
+    pill.title = 'abrir Renovador Roxo';
+    pill.textContent = '\u21BB';
+    pill.hidden = true;
+    pill.addEventListener('click', () => set({ collapsed: false }));
+    document.body.appendChild(pill);
+  }
 
   const GRIPS = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
   const MIN_WIDTH = 210;
@@ -358,7 +370,8 @@
     panel.style.visibility = 'hidden';
     panel.innerHTML = [
       '<div class="orn-head"><span class="orn-dot"></span><strong>Renovador Roxo</strong>',
-      '<button class="orn-theme" type="button"></button></div>',
+      '<button class="orn-theme" type="button"></button>',
+      '<button class="orn-close" type="button" title="fechar">\u00D7</button></div>',
       '<div class="orn-row">',
       '<button class="orn-btn orn-start" type="button">Iniciar</button>',
       '<button class="orn-btn orn-stop" type="button">Parar</button>',
@@ -394,6 +407,7 @@
       logCount: panel.querySelector('.orn-log-count'),
       clear: panel.querySelector('.orn-clear'),
       theme: panel.querySelector('.orn-theme'),
+      close: panel.querySelector('.orn-close'),
       limit: panel.querySelector('.orn-limit'),
       delay: panel.querySelector('.orn-delay'),
       dry: panel.querySelector('.orn-dry')
@@ -416,6 +430,7 @@
     });
     panel.querySelector('.orn-stop').addEventListener('click', () => stop('pedido manual'));
     refs.clear.addEventListener('click', () => set({ log: [] }));
+    refs.close.addEventListener('click', () => set({ collapsed: true }));
     refs.theme.addEventListener('click', () => {
       set({ theme: state.theme === 'light' ? 'dark' : 'light' });
     });
@@ -424,6 +439,11 @@
   function render() {
     if (!panel) return;
     const light = state.theme === 'light';
+    const off = state.enabled === false;
+    panel.hidden = off || !!state.collapsed;
+    pill.hidden = off || !state.collapsed;
+    pill.classList.toggle('orn-light', light);
+    pill.classList.toggle('on', !!state.running);
     panel.classList.toggle('orn-light', light);
     refs.theme.textContent = light ? '\u263D' : '\u2600';
     refs.theme.title = light ? 'modo escuro' : 'modo claro';
@@ -453,7 +473,14 @@
     refs.logBox.scrollTop = refs.logBox.scrollHeight;
   }
 
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes[KEY] || !changes[KEY].newValue) return;
+    state = Object.assign(state, changes[KEY].newValue);
+    render();
+  });
+
   build();
+  buildPill();
   render();
   if (state.running) {
     await sleep(1500);
