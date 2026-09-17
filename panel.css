@@ -1,0 +1,305 @@
+#olx-renovador {
+  --bg: #14181f;
+  --fg: #e7ecf3;
+  --muted: #9aa7b6;
+  --faint: #6b7784;
+  --surface: #0b0e13;
+  --field: #0e1218;
+  --line: #2a3340;
+  --btn: #2a3340;
+  --btn-hover: #36424f;
+  --accent: #1f6feb;
+  --accent-fg: #ffffff;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --stop: #f87171;
+  --tip-bg: #05070a;
+  --tip-fg: #e7ecf3;
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+#olx-renovador.orn-light {
+  --bg: #ffffff;
+  --fg: #1b2027;
+  --muted: #5b6672;
+  --faint: #8a949f;
+  --surface: #f5f7fa;
+  --field: #ffffff;
+  --line: #dfe4ea;
+  --btn: #eceff3;
+  --btn-hover: #dde2e9;
+  --ok: #15803d;
+  --warn: #b45309;
+  --stop: #b91c1c;
+  --shadow: rgba(15, 23, 42, 0.18);
+}
+
+#olx-renovador .orn-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  cursor: move;
+  user-select: none;
+}
+
+#olx-renovador .orn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+#olx-renovador .orn-dot.on {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+#olx-renovador .orn-theme {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--faint);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#olx-renovador .orn-theme:hover {
+  background: var(--btn);
+  color: var(--fg);
+}
+
+#olx-renovador .orn-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#olx-renovador .orn-btn {
+  flex: 1;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--btn);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+#olx-renovador .orn-btn:hover {
+  background: var(--btn-hover);
+}
+
+#olx-renovador .orn-start {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+#olx-renovador .orn-fields {
+  gap: 8px;
+}
+
+#olx-renovador .orn-fields label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+}
+
+#olx-renovador input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--field);
+  color: var(--fg);
+  font: inherit;
+}
+
+#olx-renovador .orn-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#olx-renovador .orn-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--btn);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: help;
+}
+
+#olx-renovador .orn-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 170%;
+  right: -6px;
+  z-index: 3;
+  width: 216px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--tip-bg);
+  box-shadow: 0 6px 18px var(--shadow);
+  color: var(--tip-fg);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+#olx-renovador .orn-tip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+#olx-renovador .orn-check-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+#olx-renovador .orn-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#olx-renovador .orn-check input {
+  width: auto;
+}
+
+#olx-renovador .orn-status {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+#olx-renovador .orn-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+#olx-renovador .orn-log-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#olx-renovador .orn-clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+#olx-renovador .orn-clear:hover {
+  color: var(--fg);
+}
+
+#olx-renovador .orn-log {
+  flex: 1 1 auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 5px 6px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+#olx-renovador .orn-line {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 1px 0;
+}
+
+#olx-renovador .orn-mark {
+  flex: none;
+  width: 7px;
+  color: var(--faint);
+  text-align: center;
+}
+
+#olx-renovador .orn-line-ok .orn-mark { color: var(--ok); }
+#olx-renovador .orn-line-warn .orn-mark { color: var(--warn); }
+#olx-renovador .orn-line-stop .orn-mark { color: var(--stop); }
+
+#olx-renovador .orn-time {
+  flex: none;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+#olx-renovador .orn-msg {
+  color: var(--fg);
+  word-break: break-word;
+}
+
+#olx-renovador .orn-line-ok .orn-msg { color: var(--ok); }
+#olx-renovador .orn-line-warn .orn-msg { color: var(--warn); }
+#olx-renovador .orn-line-stop .orn-msg { color: var(--stop); }
+
+#olx-renovador .orn-grip {
+  position: absolute;
+}
+
+#olx-renovador .orn-grip-n { top: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+#olx-renovador .orn-grip-s { bottom: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+#olx-renovador .orn-grip-w { left: -3px; top: 10px; bottom: 10px; width: 7px; cursor: ew-resize; }
+#olx-renovador .orn-grip-e { right: -3px; top: 10px; bottom: 10px; width: 7px; cursor: ew-resize; }
+#olx-renovador .orn-grip-nw { top: -3px; left: -3px; width: 13px; height: 13px; cursor: nwse-resize; }
+#olx-renovador .orn-grip-se { bottom: -3px; right: -3px; width: 13px; height: 13px; cursor: nwse-resize; }
+#olx-renovador .orn-grip-ne { top: -3px; right: -3px; width: 13px; height: 13px; cursor: nesw-resize; }
+#olx-renovador .orn-grip-sw { bottom: -3px; left: -3px; width: 13px; height: 13px; cursor: nesw-resize; }

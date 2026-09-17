@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Renovador Roxo",
+  "version": "2.2.0",
+  "description": "Renova em sequencia seus anuncios de classificados expirados usando a opcao de renovacao gratuita.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://conta.olx.com.br/*",
+    "https://adquirir.olx.com.br/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://conta.olx.com.br/*",
+        "https://adquirir.olx.com.br/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
